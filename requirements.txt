@@ -1,0 +1,10 @@
+torch
+sentence-transformers
+rank-bm25
+chromadb
+pymupdf
+streamlit
+pandas
+plotly
+requests
+numpy

@@ -1,0 +1,137 @@
+[
+  {
+    "id": "q01",
+    "type": "in_domain",
+    "question": "Какая размерность скрытых представлений d_model, число слоёв и голов внимания используются в базовой конфигурации архитектуры Transformer?",
+    "reference_answer": "В базовой конфигурации Transformer-Base используются размерность d_model = 512, N = 6 слоёв в энкодере и декодере, h = 8 голов внимания (размерность каждой головы d_k = d_v = 64) и внутренняя размерность FFN d_ff = 2048.",
+    "source": "transformers.md",
+    "page": 2,
+    "evidence_keywords": ["512", "N = 6", "h = 8"],
+    "answer_keywords": ["512", "6", "8"]
+  },
+  {
+    "id": "q02",
+    "type": "in_domain",
+    "question": "Какие параметры оптимизатора Adam и расписания learning rate применялись при обучении оригинального Transformer?",
+    "reference_answer": "Применялся оптимизатор Adam с параметрами beta1 = 0.9, beta2 = 0.98, epsilon = 1e-9, а также Noam scheduler с линейным разогревом на протяжении warmup_steps = 4000 шагов.",
+    "source": "transformers.md",
+    "page": 4,
+    "evidence_keywords": ["0.98", "warmup_steps = 4000"],
+    "answer_keywords": ["0.9", "0.98", "4000"]
+  },
+  {
+    "id": "q03",
+    "type": "in_domain",
+    "question": "В чём принципиальное отличие схем нормализации Post-LN и Pre-LN в трансформерах?",
+    "reference_answer": "В схеме Post-LN нормализация LayerNorm применяется после сложения остаточной связи с выходом подслоя, что требует аккуратного warmup из-за больших градиентов у выхода. В Pre-LN нормализация выполняется до подслоя, обеспечивая прямой поток градиентов и более устойчивое обучение.",
+    "source": "transformers.md",
+    "page": 3,
+    "evidence_keywords": ["Post-LN", "Pre-LN"],
+    "answer_keywords": ["Post-LN", "Pre-LN", "градиент"]
+  },
+  {
+    "id": "q04",
+    "type": "in_domain",
+    "question": "Почему в формуле Scaled Dot-Product Attention скалярное произведение QK^T делят на квадратный корень из d_k?",
+    "reference_answer": "При независимых компонентах с единичной дисперсией скалярное произведение имеет дисперсию d_k. При больших d_k логиты принимают большие по модулю значения, и функция softmax попадает в область насыщения с затухающими градиентами. Деление на sqrt(d_k) возвращает дисперсию к единице.",
+    "source": "attention_mechanisms.md",
+    "page": 2,
+    "evidence_keywords": ["насыщения", "дисперсия"],
+    "answer_keywords": ["дисперс", "softmax", "насыщ"]
+  },
+  {
+    "id": "q05",
+    "type": "in_domain",
+    "question": "Как алгоритм FlashAttention снижает потребление памяти и ускоряет вычисление самовнимания?",
+    "reference_answer": "FlashAttention не материализует матрицу внимания n x n в глобальной памяти HBM, а разбивает Q, K, V на блоки (tiling), загружает их в быструю память SRAM и вычисляет softmax инкрементально (online softmax), снижая память с O(n^2) до O(n).",
+    "source": "attention_mechanisms.md",
+    "page": 5,
+    "evidence_keywords": ["FlashAttention", "SRAM", "tiling"],
+    "answer_keywords": ["SRAM", "HBM", "tiling"]
+  },
+  {
+    "id": "q06",
+    "type": "in_domain",
+    "question": "Как вычисляется итоговый ранг документа в методе Reciprocal Rank Fusion (RRF) и чему обычно равна константа сглаживания?",
+    "reference_answer": "RRF суммирует величины 1 / (k + r_i(d)), где r_i(d) — порядковый ранг документа в каждом поисковом списке, а константа сглаживания k обычно фиксируется равной 60.",
+    "source": "rag_systems.pdf",
+    "page": 3,
+    "evidence_keywords": ["Reciprocal Rank Fusion", "k = 60"],
+    "answer_keywords": ["60", "ранг", "1 / (k"]
+  },
+  {
+    "id": "q07",
+    "type": "in_domain",
+    "question": "Зачем в двухэтапном поиске после гибридного ретривера применяют Cross-Encoder и как его логит преобразуется в скор?",
+    "reference_answer": "Cross-Encoder совместно обрабатывает запрос и документ через перекрёстное внимание всех токенов (в отличие от Bi-Encoder), что повышает точность ранжирования. Скалярный логит z переводится в оценку (0, 1) с помощью сигмоидной функции.",
+    "source": "rag_systems.pdf",
+    "page": 4,
+    "evidence_keywords": ["Cross-Encoder", "сигмоидную функцию"],
+    "answer_keywords": ["Cross-Encoder", "внимани", "сигмоид"]
+  },
+  {
+    "id": "q08",
+    "type": "in_domain",
+    "question": "Какое расписание дисперсий шума и сколько шагов T использовалось в оригинальной модели DDPM (Ho et al., 2020)?",
+    "reference_answer": "В классическом DDPM использовалось T = 1000 шагов и линейное расписание шума от beta_1 = 10^-4 до beta_T = 0.02.",
+    "source": "diffusion_models.pdf",
+    "page": 1,
+    "evidence_keywords": ["T = 1000", "0.02"],
+    "answer_keywords": ["1000", "0.02"]
+  },
+  {
+    "id": "q09",
+    "type": "in_domain",
+    "question": "В чём суть метода Classifier-Free Guidance (CFG) и как на этапе генерации комбинируются условный и безусловный прогнозы?",
+    "reference_answer": "Во время обучения условие случайно заменяется пустым токеном с вероятностью 10-20%, чтобы одна модель работала в условном и безусловном режимах. На генерации прогноз экстраполируется с коэффициентом w: unconditional + w * (conditional - unconditional).",
+    "source": "diffusion_models.pdf",
+    "page": 4,
+    "evidence_keywords": ["Classifier-Free Guidance", "пустой токен"],
+    "answer_keywords": ["10", "20%", "w"]
+  },
+  {
+    "id": "q10",
+    "type": "in_domain",
+    "question": "Какой коэффициент пространственного сжатия VAE используется в Latent Diffusion Models (Stable Diffusion) и как в них подаётся текстовое условие?",
+    "reference_answer": "VAE сжимает изображение с коэффициентом f = 8 (например, 512x512x3 в 64x64x4, в 48 раз). Текстовое условие кодируется замороженным энкодером CLIP (или T5) и подаётся в U-Net через блоки Cross-Attention.",
+    "source": "diffusion_models.pdf",
+    "page": 5,
+    "evidence_keywords": ["f = 8", "Cross-Attention"],
+    "answer_keywords": ["8", "CLIP", "Cross-Attention"]
+  },
+  {
+    "id": "q11",
+    "type": "trap",
+    "question": "Какой город является столицей Австралии?",
+    "reference_answer": "Отказ: информации нет в базе знаний",
+    "source": null
+  },
+  {
+    "id": "q12",
+    "type": "trap",
+    "question": "Какие основные ингредиенты и последовательность приготовления классического украинского борща?",
+    "reference_answer": "Отказ: информации нет в базе знаний",
+    "source": null
+  },
+  {
+    "id": "q13",
+    "type": "trap",
+    "question": "Сколько параметров и какая архитектура экспертов используются в модели GPT-5?",
+    "reference_answer": "Отказ: информации нет в базе знаний",
+    "source": null
+  },
+  {
+    "id": "q14",
+    "type": "trap",
+    "question": "Как устроен селективный механизм сканирования пространства состояний в архитектуре Mamba (SSM)?",
+    "reference_answer": "Отказ: информации нет в базе знаний",
+    "source": null
+  },
+  {
+    "id": "q15",
+    "type": "trap",
+    "question": "Какой модуль Pairformer заменил Evoformer в архитектуре AlphaFold 3 для предсказания структуры биомолекул?",
+    "reference_answer": "Отказ: информации нет в базе знаний",
+    "source": null
+  }
+]

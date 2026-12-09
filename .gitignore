@@ -1,0 +1,6 @@
+.venv/
+storage/
+ppt-project-rag/
+__pycache__/
+*.pyc
+.DS_Store

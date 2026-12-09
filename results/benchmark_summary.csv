@@ -1,0 +1,4 @@
+mode,mode_label,hit_rate,mrr,refusal_accuracy,hallucination_rate,false_refusal_rate,answer_keyword_recall,mean_retrieval_latency_s,mean_total_latency_s
+naive,Naive Dense,1.0,0.9,1.0,0.0,0.0,0.8333,0.1582,6.7799
+hybrid,Hybrid (BM25+Dense),1.0,0.9,1.0,0.0,0.0,0.8333,0.082,5.3371
+hybrid_rerank,Hybrid + Reranker,1.0,0.95,1.0,0.0,0.0,0.7333,1.1802,5.2075

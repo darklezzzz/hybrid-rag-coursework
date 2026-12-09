@@ -1,0 +1,52 @@
+{
+  "meta": {
+    "timestamp_utc": "2026-11-30T11:42:40.520535+00:00",
+    "device": "mps",
+    "embed_model": "BAAI/bge-m3",
+    "rerank_model": "BAAI/bge-reranker-v2-m3",
+    "llm_model": "qwen2.5:7b",
+    "top_k": 5,
+    "confidence_threshold": 0.45,
+    "num_questions": 15,
+    "num_in_domain": 10,
+    "num_traps": 5
+  },
+  "summary": [
+    {
+      "mode": "naive",
+      "mode_label": "Naive Dense",
+      "hit_rate": 1.0,
+      "mrr": 0.9,
+      "refusal_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "answer_keyword_recall": 0.8333,
+      "mean_retrieval_latency_s": 0.1582,
+      "mean_total_latency_s": 6.7799
+    },
+    {
+      "mode": "hybrid",
+      "mode_label": "Hybrid (BM25+Dense)",
+      "hit_rate": 1.0,
+      "mrr": 0.9,
+      "refusal_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "answer_keyword_recall": 0.8333,
+      "mean_retrieval_latency_s": 0.082,
+      "mean_total_latency_s": 5.3371
+    },
+    {
+      "mode": "hybrid_rerank",
+      "mode_label": "Hybrid + Reranker",
+      "hit_rate": 1.0,
+      "mrr": 0.95,
+      "refusal_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "answer_keyword_recall": 0.7333,
+      "mean_retrieval_latency_s": 1.1802,
+      "mean_total_latency_s": 5.2075
+    }
+  ]
+}
